@@ -1,9 +1,14 @@
 -- Pangkalan data pinjaman peralatan makmal | Lab equipment loan database 
-CREATE DATABASE IF NOT EXISTS lab_loan     CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; 
+CREATE DATABASE IF NOT EXISTS lab_loan     
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; 
 USE lab_loan; 
  
-CREATE TABLE categories (     id INT AUTO_INCREMENT PRIMARY KEY,     name VARCHAR(50) NOT NULL UNIQUE 
-) ENGINE=InnoDB; 
+CREATE TABLE categories (     
+    id INT AUTO_INCREMENT PRIMARY KEY,     
+    name VARCHAR(50) NOT NULL UNIQUE 
+    ) 
+    
+    ENGINE=InnoDB; 
  
 -- 1:M: satu kategori, banyak peralatan | one category, many items 
 CREATE TABLE equipment (     
@@ -13,7 +18,9 @@ CREATE TABLE equipment (
     name VARCHAR(100) NOT NULL, 
     quantity INT NOT NULL DEFAULT 0 CHECK (quantity >= 0), 
     FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE RESTRICT 
-) ENGINE=InnoDB; 
+    ) 
+    
+    ENGINE=InnoDB; 
  
 -- returned_at kekal NULL sehingga dipulangkan | stays NULL until returned 
 CREATE TABLE loans (    
@@ -21,7 +28,9 @@ CREATE TABLE loans (
     borrower_name VARCHAR(100) NOT NULL,     
     loan_date DATE NOT NULL,     
     returned_at DATETIME NULL 
-) ENGINE=InnoDB; 
+    ) 
+    
+    ENGINE=InnoDB; 
  
 -- M:N: jadual perantara loans dan equipment | junction table 
 CREATE TABLE loan_items (     
@@ -30,4 +39,7 @@ CREATE TABLE loan_items (
     quantity INT NOT NULL CHECK (quantity > 0), 
     PRIMARY KEY (loan_id, equipment_id), 
     FOREIGN KEY (loan_id) REFERENCES loans (id) ON DELETE CASCADE, 
-    FOREIGN KEY (equipment_id) REFERENCES equipment (id) ON DELETE RESTRICT ) ENGINE=InnoDB; 
+    FOREIGN KEY (equipment_id) REFERENCES equipment (id) ON DELETE RESTRICT 
+    ) 
+    
+    ENGINE=InnoDB; 
